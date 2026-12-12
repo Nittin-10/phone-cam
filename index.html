@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Phone Cam">
+  <meta name="theme-color" content="#000000">
+  <title>Phone Cam</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <section id="setup">
+    <h1>Phone Cam</h1>
+
+    <label>Passphrase
+      <input id="pass" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"
+             placeholder="Same on both phones">
+    </label>
+
+    <fieldset>
+      <legend>Camera settings (iPhone)</legend>
+      <label>Resolution
+        <select id="res">
+          <option value="720">720p</option>
+          <option value="1080" selected>1080p</option>
+        </select>
+      </label>
+      <label>Camera
+        <select id="facing">
+          <option value="environment" selected>Back</option>
+          <option value="user">Front</option>
+        </select>
+      </label>
+      <label class="row"><input id="audio" type="checkbox"> Include sound</label>
+    </fieldset>
+
+    <div class="buttons">
+      <button id="startCam" class="primary">Start camera</button>
+      <button id="startView" class="primary">Watch</button>
+    </div>
+    <p class="hint">Tap <b>Start camera</b> on the iPhone and <b>Watch</b> on the other phone.</p>
+    <p id="warn" class="warn hidden"></p>
+  </section>
+
+  <section id="live" class="hidden">
+    <video id="video" autoplay playsinline muted></video>
+    <div id="dim" class="hidden">Screen dimmed · camera still live<br>Tap to wake</div>
+    <div id="bar">
+      <span id="status">Starting…</span>
+      <span id="info"></span>
+      <button id="flip" class="hidden">Flip</button>
+      <button id="dimBtn" class="hidden">Dim</button>
+      <button id="mute" class="hidden">Unmute</button>
+      <button id="full" class="hidden">Full screen</button>
+      <button id="stop">Stop</button>
+    </div>
+  </section>
+</body>
+</html>
